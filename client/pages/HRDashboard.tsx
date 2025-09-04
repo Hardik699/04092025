@@ -3639,6 +3639,9 @@ Generated on: ${new Date().toLocaleString()}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {documentTypes.map((docType) => {
                       const hasDoc =
+                        (employeeDetailModal.editForm[
+                          docType.key as keyof Employee
+                        ] as any) ||
                         employeeDetailModal.employee[
                           docType.key as keyof Employee
                         ];
@@ -3659,6 +3662,32 @@ Generated on: ${new Date().toLocaleString()}
                               </div>
                             </div>
                             <div className="flex items-center gap-2">
+                              {employeeDetailModal.isEditing && (
+                                <>
+                                  <input
+                                    id={`edit-doc-${docType.key}`}
+                                    type="file"
+                                    accept="image/*,.pdf,.doc,.docx"
+                                    className="hidden"
+                                    onChange={handleEditDocumentUpload(docType.key)}
+                                  />
+                                  <label htmlFor={`edit-doc-${docType.key}`} className="inline-flex">
+                                    <Button
+                                      type="button"
+                                      variant="outline"
+                                      size="sm"
+                                      className={`h-7 px-2 text-xs ${
+                                        hasDoc
+                                          ? "border-green-500 text-green-400"
+                                          : "border-slate-600 text-slate-300"
+                                      }`}
+                                    >
+                                      <Upload className="h-3 w-3 mr-1" />
+                                      {hasDoc ? "Replace" : "Upload"}
+                                    </Button>
+                                  </label>
+                                </>
+                              )}
                               <Badge
                                 variant="secondary"
                                 className={`text-xs ${
