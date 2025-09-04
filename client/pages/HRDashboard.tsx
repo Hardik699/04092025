@@ -489,6 +489,19 @@ export default function HRDashboard() {
     }
   };
 
+  // Handle document upload within Edit modal
+  const handleEditDocumentUpload =
+    (key: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const result = ev.target?.result as string;
+        handleEditFormChange(key, result);
+      };
+      reader.readAsDataURL(file);
+    };
+
   // Handle employee creation
   const handleCreateEmployee = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -858,6 +871,17 @@ Generated on: ${new Date().toLocaleString()}
       editForm: {},
       activeTab: "details",
     });
+  };
+
+  const handleOpenEmployeeEdit = (employee: Employee) => {
+    setEmployeeDetailModal({
+      isOpen: true,
+      employee,
+      isEditing: true,
+      editForm: { ...employee },
+      activeTab: "details",
+    });
+    setEditPhotoPreview(employee.photo || "");
   };
 
   const handleCloseEmployeeDetail = () => {
@@ -2395,6 +2419,15 @@ Generated on: ${new Date().toLocaleString()}
                                   View Full Details
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
+                                  onClick={() =>
+                                    handleOpenEmployeeEdit(employee)
+                                  }
+                                  className="cursor-pointer hover:bg-slate-700"
+                                >
+                                  <Edit className="h-4 w-4 mr-2" />
+                                  Edit Employee
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
                                   onClick={() => copyEmployeeInfo(employee)}
                                   className="cursor-pointer hover:bg-slate-700"
                                 >
@@ -3636,48 +3669,97 @@ Generated on: ${new Date().toLocaleString()}
                       Document Status
                     </h3>
                   </div>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {documentTypes.map((docType) => {
                       const hasDoc =
+                        (employeeDetailModal.editForm[
+                          docType.key as keyof Employee
+                        ] as any) ||
                         employeeDetailModal.employee[
                           docType.key as keyof Employee
                         ];
+                      const IconComponent = docType.icon;
                       return (
                         <div
                           key={docType.key}
-                          className="flex items-center justify-between p-3 bg-slate-800/30 rounded border border-slate-700"
+                          className="p-4 h-full flex flex-col justify-between rounded-lg border border-slate-700 bg-slate-800/40 hover:border-slate-600 transition-colors"
                         >
-                          <span className="text-slate-300 text-sm">
-                            {docType.label}
-                          </span>
-                          <div className="flex items-center space-x-2">
-                            <Badge
-                              variant="secondary"
-                              className={`text-xs ${
-                                hasDoc
-                                  ? "bg-green-500/20 text-green-400 border border-green-500/30"
-                                  : "bg-red-500/20 text-red-400 border border-red-500/30"
-                              }`}
-                            >
-                              {hasDoc ? "✓" : "✗"}
-                            </Badge>
-                            {hasDoc && (
-                              <Button
-                                onClick={() =>
-                                  handleOpenDocumentPreview(
-                                    hasDoc as string,
-                                    docType.label,
-                                    employeeDetailModal.employee.fullName,
-                                  )
-                                }
-                                variant="outline"
-                                size="sm"
-                                className="h-6 px-2 text-xs border-blue-500 text-blue-400 hover:bg-blue-500/20"
+                          <div className="flex flex-wrap items-start gap-3">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <IconComponent className="h-4 w-4 text-purple-400" />
+                              <div className="leading-tight">
+                                <div className="text-slate-100 text-sm">
+                                  {docType.label}
+                                </div>
+                                <div
+                                  className={`text-xs ${hasDoc ? "text-green-400" : "text-slate-500"}`}
+                                >
+                                  {hasDoc ? "Uploaded" : "Missing"}
+                                </div>
+                              </div>
+                            </div>
+                            <div className="w-full ml-6 mt-2 flex items-center gap-2 flex-wrap">
+                              {employeeDetailModal.isEditing && (
+                                <>
+                                  <input
+                                    id={`edit-doc-${docType.key}`}
+                                    type="file"
+                                    accept="image/*,.pdf,.doc,.docx"
+                                    className="hidden"
+                                    onChange={handleEditDocumentUpload(
+                                      docType.key,
+                                    )}
+                                  />
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() =>
+                                      document
+                                        .getElementById(
+                                          `edit-doc-${docType.key}`,
+                                        )
+                                        ?.click()
+                                    }
+                                    className={`h-7 px-2 text-xs ${
+                                      hasDoc
+                                        ? "border-green-500 text-green-400"
+                                        : "border-slate-600 text-slate-300"
+                                    }`}
+                                  >
+                                    <Upload className="h-3 w-3 mr-1" />
+                                    {hasDoc ? "Replace" : "Upload"}
+                                  </Button>
+                                </>
+                              )}
+                              <Badge
+                                variant="secondary"
+                                className={`text-xs ${
+                                  hasDoc
+                                    ? "bg-green-500/20 text-green-400 border border-green-500/30"
+                                    : "bg-red-500/20 text-red-400 border border-red-500/30"
+                                }`}
                               >
-                                <Image className="h-3 w-3 mr-1" />
-                                Preview
-                              </Button>
-                            )}
+                                {hasDoc ? "✓" : "✗"}
+                              </Badge>
+                              {hasDoc && (
+                                <Button
+                                  onClick={() =>
+                                    handleOpenDocumentPreview(
+                                      hasDoc as string,
+                                      docType.label,
+                                      employeeDetailModal.employee.fullName,
+                                    )
+                                  }
+                                  variant="outline"
+                                  size="sm"
+                                  className="h-7 px-2 text-xs border-blue-500 text-blue-400 hover:bg-blue-500/20"
+                                >
+                                  <Image className="h-3 w-3 mr-1" />
+                                  Preview
+                                </Button>
+                              )}
+                            </div>
                           </div>
                         </div>
                       );

@@ -12,6 +12,9 @@ export type Asset = {
   vonageNumber?: string;
   vonageExtCode?: string;
   vonagePassword?: string;
+  vitelNumber?: string;
+  vitelExtCode?: string;
+  vitelPassword?: string;
   // RAM-specific optional fields
   ramSize?: string; // e.g., 2GB, 4GB, 8GB, 16GB
   ramType?: string; // e.g., DDR2, DDR3, DDR4, DDR5
@@ -44,6 +47,8 @@ export function categoryCodeFor(category: string): string {
       return "MN";
     case "vonage":
       return "V";
+    case "vitel-global":
+      return "VG";
     case "storage":
       return "ST";
     default:
@@ -94,4 +99,7 @@ export const canonical: Record<string, string> = {
   hdd: "storage",
   "hard-disk": "storage",
   storage: "storage",
+  vitel: "vitel-global",
+  "vitel-global": "vitel-global",
+  vitelglobal: "vitel-global",
 };
