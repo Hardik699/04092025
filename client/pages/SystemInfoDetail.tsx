@@ -104,6 +104,12 @@ const registry: Record<
     color: "text-indigo-400",
     bg: "bg-indigo-500/20",
   },
+  "vitel-global": {
+    title: "Vitel Global",
+    Icon: Phone,
+    color: "text-amber-300",
+    bg: "bg-amber-500/20",
+  },
   // Alternate spellings
   moush: {
     title: "Mouse",
@@ -150,6 +156,8 @@ export default function SystemInfoDetail() {
   const data = registry[key];
   const categoryKey = canonical[key] || key;
   const isVonage = categoryKey === "vonage";
+  const isVitel = categoryKey === "vitel-global";
+  const isTelephony = isVonage || isVitel;
 
   const [assets, setAssets] = useState<Asset[]>([]);
   const [showForm, setShowForm] = useState(false);
@@ -163,6 +171,9 @@ export default function SystemInfoDetail() {
     vonageNumber: "",
     vonageExtCode: "",
     vonagePassword: "",
+    vitelNumber: "",
+    vitelExtCode: "",
+    vitelPassword: "",
     ramSize: "",
     ramType: "",
     processorModel: "",
@@ -193,6 +204,9 @@ export default function SystemInfoDetail() {
       vonageNumber: "",
       vonageExtCode: "",
       vonagePassword: "",
+      vitelNumber: "",
+      vitelExtCode: "",
+      vitelPassword: "",
       ramSize: "",
       ramType: "",
       processorModel: "",
@@ -204,12 +218,15 @@ export default function SystemInfoDetail() {
 
   const save = (e: React.FormEvent) => {
     e.preventDefault();
-    if (isVonage) {
+    if (isTelephony) {
+      const number = isVitel ? form.vitelNumber : form.vonageNumber;
+      const ext = isVitel ? form.vitelExtCode : form.vonageExtCode;
+      const pwd = isVitel ? form.vitelPassword : form.vonagePassword;
       if (
         !form.companyName ||
-        !form.vonageNumber ||
-        !form.vonageExtCode ||
-        !form.vonagePassword ||
+        !number ||
+        !ext ||
+        !pwd ||
         !form.purchaseDate ||
         !form.warrantyEndDate
       ) {
@@ -239,9 +256,12 @@ export default function SystemInfoDetail() {
       purchaseDate: form.purchaseDate,
       warrantyEndDate: form.warrantyEndDate,
       createdAt: new Date().toISOString(),
-      vonageNumber: form.vonageNumber?.trim(),
-      vonageExtCode: form.vonageExtCode?.trim(),
-      vonagePassword: form.vonagePassword,
+      vonageNumber: isVonage ? form.vonageNumber?.trim() : undefined,
+      vonageExtCode: isVonage ? form.vonageExtCode?.trim() : undefined,
+      vonagePassword: isVonage ? form.vonagePassword : undefined,
+      vitelNumber: isVitel ? form.vitelNumber?.trim() : undefined,
+      vitelExtCode: isVitel ? form.vitelExtCode?.trim() : undefined,
+      vitelPassword: isVitel ? form.vitelPassword : undefined,
       ramSize: categoryKey === "ram" ? (form.ramSize || "").trim() : undefined,
       ramType: categoryKey === "ram" ? (form.ramType || "").trim() : undefined,
       processorModel:
@@ -329,7 +349,7 @@ export default function SystemInfoDetail() {
                     className="bg-slate-800/50 border-slate-700 text-white"
                   />
                 </div>
-                {isVonage ? (
+                {isTelephony ? (
                   <>
                     <div className="space-y-2">
                       <Label className="text-slate-300">Company Name</Label>
@@ -346,13 +366,15 @@ export default function SystemInfoDetail() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-slate-300">Vonage Number</Label>
+                      <Label className="text-slate-300">{isVitel ? "Vitel Global Number" : "Vonage Number"}</Label>
                       <Input
-                        value={form.vonageNumber || ""}
+                        value={isVitel ? form.vitelNumber || "" : form.vonageNumber || ""}
                         onChange={(e) =>
                           setForm((s) => ({
                             ...s,
-                            vonageNumber: e.target.value,
+                            ...(isVitel
+                              ? { vitelNumber: e.target.value }
+                              : { vonageNumber: e.target.value }),
                           }))
                         }
                         className="bg-slate-800/50 border-slate-700 text-white"
@@ -362,11 +384,13 @@ export default function SystemInfoDetail() {
                     <div className="space-y-2">
                       <Label className="text-slate-300">Extension Code</Label>
                       <Input
-                        value={form.vonageExtCode || ""}
+                        value={isVitel ? form.vitelExtCode || "" : form.vonageExtCode || ""}
                         onChange={(e) =>
                           setForm((s) => ({
                             ...s,
-                            vonageExtCode: e.target.value,
+                            ...(isVitel
+                              ? { vitelExtCode: e.target.value }
+                              : { vonageExtCode: e.target.value }),
                           }))
                         }
                         className="bg-slate-800/50 border-slate-700 text-white"
@@ -377,11 +401,13 @@ export default function SystemInfoDetail() {
                       <Label className="text-slate-300">Password</Label>
                       <Input
                         type="password"
-                        value={form.vonagePassword || ""}
+                        value={isVitel ? form.vitelPassword || "" : form.vonagePassword || ""}
                         onChange={(e) =>
                           setForm((s) => ({
                             ...s,
-                            vonagePassword: e.target.value,
+                            ...(isVitel
+                              ? { vitelPassword: e.target.value }
+                              : { vonagePassword: e.target.value }),
                           }))
                         }
                         className="bg-slate-800/50 border-slate-700 text-white"
@@ -652,7 +678,7 @@ export default function SystemInfoDetail() {
               <div className="overflow-auto">
                 <Table>
                   <TableHeader>
-                    {isVonage ? (
+                    {isTelephony ? (
                       <TableRow>
                         <TableHead>ID</TableHead>
                         <TableHead>Company</TableHead>
@@ -690,13 +716,13 @@ export default function SystemInfoDetail() {
                   </TableHeader>
                   <TableBody>
                     {filtered.map((a) =>
-                      isVonage ? (
+                      isTelephony ? (
                         <TableRow key={a.id}>
                           <TableCell className="font-medium">{a.id}</TableCell>
                           <TableCell>{a.companyName}</TableCell>
-                          <TableCell>{a.vonageNumber}</TableCell>
-                          <TableCell>{a.vonageExtCode}</TableCell>
-                          <TableCell>{a.vonagePassword}</TableCell>
+                          <TableCell>{isVitel ? (a as any).vitelNumber : (a as any).vonageNumber}</TableCell>
+                          <TableCell>{isVitel ? (a as any).vitelExtCode : (a as any).vonageExtCode}</TableCell>
+                          <TableCell>{isVitel ? (a as any).vitelPassword : (a as any).vonagePassword}</TableCell>
                           <TableCell>{a.purchaseDate}</TableCell>
                           <TableCell>{a.warrantyEndDate}</TableCell>
                         </TableRow>
