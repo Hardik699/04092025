@@ -489,6 +489,20 @@ export default function HRDashboard() {
     }
   };
 
+  // Handle document upload within Edit modal
+  const handleEditDocumentUpload = (key: string) => (
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const result = ev.target?.result as string;
+      handleEditFormChange(key, result);
+    };
+    reader.readAsDataURL(file);
+  };
+
   // Handle employee creation
   const handleCreateEmployee = async (e: React.FormEvent) => {
     e.preventDefault();
