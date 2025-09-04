@@ -3693,7 +3693,7 @@ Generated on: ${new Date().toLocaleString()}
                                 </div>
                               </div>
                             </div>
-                            <div className="flex items-center gap-2 min-w-0">
+                            <div className="w-full ml-6 mt-2 flex items-center gap-2 flex-wrap">
                               {employeeDetailModal.isEditing && (
                                 <>
                                   <input
