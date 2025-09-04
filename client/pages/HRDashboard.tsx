@@ -2420,6 +2420,13 @@ Generated on: ${new Date().toLocaleString()}
                                   View Full Details
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
+                                  onClick={() => handleOpenEmployeeEdit(employee)}
+                                  className="cursor-pointer hover:bg-slate-700"
+                                >
+                                  <Edit className="h-4 w-4 mr-2" />
+                                  Edit Employee
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
                                   onClick={() => copyEmployeeInfo(employee)}
                                   className="cursor-pointer hover:bg-slate-700"
                                 >
