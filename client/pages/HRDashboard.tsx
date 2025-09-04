@@ -490,18 +490,17 @@ export default function HRDashboard() {
   };
 
   // Handle document upload within Edit modal
-  const handleEditDocumentUpload = (key: string) => (
-    e: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const result = ev.target?.result as string;
-      handleEditFormChange(key, result);
+  const handleEditDocumentUpload =
+    (key: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const result = ev.target?.result as string;
+        handleEditFormChange(key, result);
+      };
+      reader.readAsDataURL(file);
     };
-    reader.readAsDataURL(file);
-  };
 
   // Handle employee creation
   const handleCreateEmployee = async (e: React.FormEvent) => {
@@ -2420,7 +2419,9 @@ Generated on: ${new Date().toLocaleString()}
                                   View Full Details
                                 </DropdownMenuItem>
                                 <DropdownMenuItem
-                                  onClick={() => handleOpenEmployeeEdit(employee)}
+                                  onClick={() =>
+                                    handleOpenEmployeeEdit(employee)
+                                  }
                                   className="cursor-pointer hover:bg-slate-700"
                                 >
                                   <Edit className="h-4 w-4 mr-2" />
@@ -3687,8 +3688,12 @@ Generated on: ${new Date().toLocaleString()}
                             <div className="flex items-center gap-2 min-w-0">
                               <IconComponent className="h-4 w-4 text-purple-400" />
                               <div className="leading-tight">
-                                <div className="text-slate-100 text-sm">{docType.label}</div>
-                                <div className={`text-xs ${hasDoc ? "text-green-400" : "text-slate-500"}`}>
+                                <div className="text-slate-100 text-sm">
+                                  {docType.label}
+                                </div>
+                                <div
+                                  className={`text-xs ${hasDoc ? "text-green-400" : "text-slate-500"}`}
+                                >
                                   {hasDoc ? "Uploaded" : "Missing"}
                                 </div>
                               </div>
@@ -3701,7 +3706,9 @@ Generated on: ${new Date().toLocaleString()}
                                     type="file"
                                     accept="image/*,.pdf,.doc,.docx"
                                     className="hidden"
-                                    onChange={handleEditDocumentUpload(docType.key)}
+                                    onChange={handleEditDocumentUpload(
+                                      docType.key,
+                                    )}
                                   />
                                   <Button
                                     type="button"
@@ -3709,7 +3716,9 @@ Generated on: ${new Date().toLocaleString()}
                                     size="sm"
                                     onClick={() =>
                                       document
-                                        .getElementById(`edit-doc-${docType.key}`)
+                                        .getElementById(
+                                          `edit-doc-${docType.key}`,
+                                        )
                                         ?.click()
                                     }
                                     className={`h-7 px-2 text-xs ${

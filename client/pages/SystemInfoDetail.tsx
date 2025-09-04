@@ -367,9 +367,15 @@ export default function SystemInfoDetail() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-slate-300">{isVitel ? "Vitel Global Number" : "Vonage Number"}</Label>
+                      <Label className="text-slate-300">
+                        {isVitel ? "Vitel Global Number" : "Vonage Number"}
+                      </Label>
                       <Input
-                        value={isVitel ? form.vitelNumber || "" : form.vonageNumber || ""}
+                        value={
+                          isVitel
+                            ? form.vitelNumber || ""
+                            : form.vonageNumber || ""
+                        }
                         onChange={(e) =>
                           setForm((s) => ({
                             ...s,
@@ -385,7 +391,11 @@ export default function SystemInfoDetail() {
                     <div className="space-y-2">
                       <Label className="text-slate-300">Extension Code</Label>
                       <Input
-                        value={isVitel ? form.vitelExtCode || "" : form.vonageExtCode || ""}
+                        value={
+                          isVitel
+                            ? form.vitelExtCode || ""
+                            : form.vonageExtCode || ""
+                        }
                         onChange={(e) =>
                           setForm((s) => ({
                             ...s,
@@ -402,7 +412,11 @@ export default function SystemInfoDetail() {
                       <Label className="text-slate-300">Password</Label>
                       <Input
                         type="password"
-                        value={isVitel ? form.vitelPassword || "" : form.vonagePassword || ""}
+                        value={
+                          isVitel
+                            ? form.vitelPassword || ""
+                            : form.vonagePassword || ""
+                        }
                         onChange={(e) =>
                           setForm((s) => ({
                             ...s,
@@ -721,9 +735,21 @@ export default function SystemInfoDetail() {
                         <TableRow key={a.id}>
                           <TableCell className="font-medium">{a.id}</TableCell>
                           <TableCell>{a.companyName}</TableCell>
-                          <TableCell>{isVitel ? (a as any).vitelNumber : (a as any).vonageNumber}</TableCell>
-                          <TableCell>{isVitel ? (a as any).vitelExtCode : (a as any).vonageExtCode}</TableCell>
-                          <TableCell>{isVitel ? (a as any).vitelPassword : (a as any).vonagePassword}</TableCell>
+                          <TableCell>
+                            {isVitel
+                              ? (a as any).vitelNumber
+                              : (a as any).vonageNumber}
+                          </TableCell>
+                          <TableCell>
+                            {isVitel
+                              ? (a as any).vitelExtCode
+                              : (a as any).vonageExtCode}
+                          </TableCell>
+                          <TableCell>
+                            {isVitel
+                              ? (a as any).vitelPassword
+                              : (a as any).vonagePassword}
+                          </TableCell>
                           <TableCell>{a.purchaseDate}</TableCell>
                           <TableCell>{a.warrantyEndDate}</TableCell>
                         </TableRow>
