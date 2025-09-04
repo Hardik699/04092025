@@ -3703,21 +3703,24 @@ Generated on: ${new Date().toLocaleString()}
                                     className="hidden"
                                     onChange={handleEditDocumentUpload(docType.key)}
                                   />
-                                  <label htmlFor={`edit-doc-${docType.key}`} className="inline-flex">
-                                    <Button
-                                      type="button"
-                                      variant="outline"
-                                      size="sm"
-                                      className={`h-7 px-2 text-xs ${
-                                        hasDoc
-                                          ? "border-green-500 text-green-400"
-                                          : "border-slate-600 text-slate-300"
-                                      }`}
-                                    >
-                                      <Upload className="h-3 w-3 mr-1" />
-                                      {hasDoc ? "Replace" : "Upload"}
-                                    </Button>
-                                  </label>
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() =>
+                                      document
+                                        .getElementById(`edit-doc-${docType.key}`)
+                                        ?.click()
+                                    }
+                                    className={`h-7 px-2 text-xs ${
+                                      hasDoc
+                                        ? "border-green-500 text-green-400"
+                                        : "border-slate-600 text-slate-300"
+                                    }`}
+                                  >
+                                    <Upload className="h-3 w-3 mr-1" />
+                                    {hasDoc ? "Replace" : "Upload"}
+                                  </Button>
                                 </>
                               )}
                               <Badge
