@@ -874,6 +874,17 @@ Generated on: ${new Date().toLocaleString()}
     });
   };
 
+  const handleOpenEmployeeEdit = (employee: Employee) => {
+    setEmployeeDetailModal({
+      isOpen: true,
+      employee,
+      isEditing: true,
+      editForm: { ...employee },
+      activeTab: "details",
+    });
+    setEditPhotoPreview(employee.photo || "");
+  };
+
   const handleCloseEmployeeDetail = () => {
     setEmployeeDetailModal({
       isOpen: false,
