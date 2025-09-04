@@ -681,74 +681,8 @@ export default function MasterAdmin() {
             <CardTitle className="text-white">IT Data Tables</CardTitle>
           </CardHeader>
           <CardContent>
-            <Tabs defaultValue="systemassets" className="w-full">
+            <Tabs defaultValue="itaccounts" className="w-full">
               <TabsList className="w-full flex flex-wrap gap-2 overflow-x-auto bg-slate-800/70 mb-6 p-1 rounded-lg">
-                <TabsTrigger
-                  value="systemassets"
-                  className="text-xs whitespace-nowrap data-[state=active]:bg-blue-500 data-[state=active]:text-white rounded-md px-3 py-1"
-                >
-                  All Assets
-                </TabsTrigger>
-                <TabsTrigger
-                  value="mouse"
-                  className="text-xs whitespace-nowrap data-[state=active]:bg-blue-500 data-[state=active]:text-white rounded-md px-3 py-1"
-                >
-                  Mouse
-                </TabsTrigger>
-                <TabsTrigger
-                  value="keyboard"
-                  className="text-xs whitespace-nowrap data-[state=active]:bg-blue-500 data-[state=active]:text-white rounded-md px-3 py-1"
-                >
-                  Keyboard
-                </TabsTrigger>
-                <TabsTrigger
-                  value="motherboard"
-                  className="text-xs whitespace-nowrap data-[state=active]:bg-blue-500 data-[state=active]:text-white rounded-md px-3 py-1"
-                >
-                  Motherboard
-                </TabsTrigger>
-                <TabsTrigger
-                  value="ram"
-                  className="text-xs whitespace-nowrap data-[state=active]:bg-blue-500 data-[state=active]:text-white rounded-md px-3 py-1"
-                >
-                  RAM
-                </TabsTrigger>
-                <TabsTrigger
-                  value="storage"
-                  className="text-xs whitespace-nowrap data-[state=active]:bg-blue-500 data-[state=active]:text-white rounded-md px-3 py-1"
-                >
-                  Storage
-                </TabsTrigger>
-                <TabsTrigger
-                  value="power-supply"
-                  className="text-xs whitespace-nowrap data-[state=active]:bg-blue-500 data-[state=active]:text-white rounded-md px-3 py-1"
-                >
-                  Power Supply
-                </TabsTrigger>
-                <TabsTrigger
-                  value="headphone"
-                  className="text-xs whitespace-nowrap data-[state=active]:bg-blue-500 data-[state=active]:text-white rounded-md px-3 py-1"
-                >
-                  Headphone
-                </TabsTrigger>
-                <TabsTrigger
-                  value="camera"
-                  className="text-xs whitespace-nowrap data-[state=active]:bg-blue-500 data-[state=active]:text-white rounded-md px-3 py-1"
-                >
-                  Camera
-                </TabsTrigger>
-                <TabsTrigger
-                  value="monitor"
-                  className="text-xs whitespace-nowrap data-[state=active]:bg-blue-500 data-[state=active]:text-white rounded-md px-3 py-1"
-                >
-                  Monitor
-                </TabsTrigger>
-                <TabsTrigger
-                  value="vonage"
-                  className="text-xs whitespace-nowrap data-[state=active]:bg-blue-500 data-[state=active]:text-white rounded-md px-3 py-1"
-                >
-                  Vonage
-                </TabsTrigger>
                 <TabsTrigger
                   value="pclaptops"
                   className="text-xs whitespace-nowrap data-[state=active]:bg-blue-500 data-[state=active]:text-white rounded-md px-3 py-1"
