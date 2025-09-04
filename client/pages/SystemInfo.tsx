@@ -90,6 +90,13 @@ const items = [
     color: "text-indigo-400",
     bg: "bg-indigo-500/20",
   },
+  {
+    name: "Vitel Global",
+    slug: "vitel-global",
+    Icon: Phone,
+    color: "text-amber-300",
+    bg: "bg-amber-500/20",
+  },
 ];
 
 export default function SystemInfo() {
