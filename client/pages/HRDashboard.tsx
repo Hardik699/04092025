@@ -3684,7 +3684,7 @@ Generated on: ${new Date().toLocaleString()}
                           className="p-4 h-full flex flex-col justify-between rounded-lg border border-slate-700 bg-slate-800/40 hover:border-slate-600 transition-colors"
                         >
                           <div className="flex flex-wrap items-start gap-3">
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
                               <IconComponent className="h-4 w-4 text-purple-400" />
                               <div className="leading-tight">
                                 <div className="text-slate-100 text-sm">{docType.label}</div>
@@ -3693,7 +3693,7 @@ Generated on: ${new Date().toLocaleString()}
                                 </div>
                               </div>
                             </div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
                               {employeeDetailModal.isEditing && (
                                 <>
                                   <input
